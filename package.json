@@ -1,0 +1,26 @@
+{
+  "name": "elderly-connect",
+  "version": "1.0.0",
+  "description": "Elderly Connect: An elderly-friendly medicine reminder and caregiver escalation safety system",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test_server.js"
+  },
+  "keywords": [
+    "elderly-care",
+    "medicine-reminder",
+    "caregiver-alerts",
+    "accessibility",
+    "speech-synthesis",
+    "multilingual"
+  ],
+  "author": "Elderly Connect Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}
