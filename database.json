@@ -1,0 +1,105 @@
+{
+  "resident": {
+    "name": "Sunita Sharma",
+    "age": 74,
+    "roomOrHouse": "Flat 302, Shanti Sadan",
+    "emergencyContactName": "Rajesh Sharma (Son)",
+    "emergencyContactPhone": "+91 98765 43210"
+  },
+  "medications": [
+    {
+      "id": "med-1",
+      "name": "Paracetamol",
+      "dosage": "500 mg",
+      "time": "08:00",
+      "mealInstruction": "after_food",
+      "notes": "For morning joint ache",
+      "active": true
+    },
+    {
+      "id": "med-2",
+      "name": "Metformin",
+      "dosage": "500 mg",
+      "time": "13:00",
+      "mealInstruction": "after_food",
+      "notes": "Post lunch blood sugar management",
+      "active": true
+    },
+    {
+      "id": "med-3",
+      "name": "Amlodipine",
+      "dosage": "5 mg",
+      "time": "20:00",
+      "mealInstruction": "after_food",
+      "notes": "Daily blood pressure tablet",
+      "active": true
+    }
+  ],
+  "timeline": [
+    {
+      "id": "log-1797960454096",
+      "timestamp": "Today, 10:57 pm",
+      "medicineName": "EMERGENCY REQUEST",
+      "status": "emergency",
+      "detail": "Resident requested help at 10:57 pm 🚨"
+    },
+    {
+      "id": "log-1797960454092",
+      "timestamp": "Today, 10:57 pm",
+      "medicineName": "Metformin 500mg",
+      "status": "unconfirmed",
+      "detail": "Not confirmed within waiting period — Caregiver alert created ⚠️"
+    },
+    {
+      "id": "log-1797960454088",
+      "timestamp": "Today, 10:57 pm",
+      "medicineName": "Paracetamol 500mg",
+      "status": "confirmed",
+      "detail": "Confirmed taken by resident at 10:57 pm ✓"
+    },
+    {
+      "id": "log-1",
+      "timestamp": "Today, 08:05 AM",
+      "medicineName": "Paracetamol (500 mg)",
+      "status": "confirmed",
+      "detail": "Confirmed by resident at 08:05 AM"
+    },
+    {
+      "id": "log-2",
+      "timestamp": "Today, 01:12 PM",
+      "medicineName": "Metformin (500 mg)",
+      "status": "confirmed",
+      "detail": "Confirmed by resident at 01:12 PM"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "alert-help-1797960454096",
+      "type": "emergency_help",
+      "severity": "critical",
+      "title": "I NEED HELP",
+      "message": "Sunita Sharma pressed the \"I NEED HELP\" button (Resident requested help)",
+      "createdAt": "2026-12-22T17:27:34.095Z",
+      "createdTimeFormatted": "10:57 pm",
+      "resolved": false
+    },
+    {
+      "id": "alert-1797960454092",
+      "type": "unconfirmed_medicine",
+      "severity": "warning",
+      "title": "Medicine not confirmed",
+      "message": "No confirmation received for Metformin 500mg scheduled at 13:00.",
+      "statusDescription": "No confirmation received",
+      "medicationId": "med-2",
+      "medicineName": "Metformin 500mg",
+      "scheduledTime": "13:00",
+      "createdAt": "2026-12-22T17:27:34.091Z",
+      "createdTimeFormatted": "10:57 pm",
+      "resolved": false
+    }
+  ],
+  "settings": {
+    "demoTimeoutSeconds": 30,
+    "language": "en"
+  }
+}
