@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <meta name="description" content="Elderly Connect: An accessible medicine reminder and caregiver escalation safety system.">
+  <title>Elderly Connect — Remember → Confirm → Escalate</title>
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand-area">
+        <div class="brand-icon">💊</div>
+        <div class="brand-text">
+          <h1 data-i18n="appName">Elderly Connect</h1>
+          <span class="tagline" data-i18n="appTagline">Remember → Confirm → Escalate</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Live Connection Status -->
+        <div class="conn-badge" id="connBadge">
+          <span class="conn-dot" id="connDot"></span>
+          <span id="connText">Connecting...</span>
+        </div>
+
+        <!-- Role Switcher (Elderly vs Caregiver) -->
+        <div class="role-switcher" role="tablist">
+          <button class="role-btn active" id="roleElderlyBtn" role="tab" data-i18n="elderlyMode">
+            👵 Elderly View
+          </button>
+          <button class="role-btn" id="roleCaregiverBtn" role="tab" data-i18n="caregiverMode">
+            👩‍⚕️ Caregiver Dashboard
+          </button>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="lang-selector" aria-label="Language Selector">
+          <button class="lang-btn active" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="hi">हिन्दी</button>
+          <button class="lang-btn" data-lang="mr">मराठी</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-content">
+
+    <!-- ====================================================
+         1. ELDERLY VIEW (Default User Interface)
+         ==================================================== -->
+    <section class="view-section active" id="elderlyView">
+      <div class="elderly-container">
+
+        <!-- Welcome Banner & Live Clock -->
+        <div class="resident-welcome-card">
+          <div class="welcome-text">
+            <h2 id="greetingTitle">Good Morning, Sunita Sharma</h2>
+            <p data-i18n="residentSubtitle">Your daily medicine safety companion</p>
+          </div>
+          <div class="live-time-badge">
+            <div class="clock" id="elderlyClock">--:--</div>
+            <div class="date-str" id="elderlyDate">Today</div>
+          </div>
+        </div>
+
+        <!-- EMERGENCY / I NEED HELP BUTTON -->
+        <div class="emergency-card">
+          <div class="emergency-info">
+            <div class="emergency-icon-box">🚨</div>
+            <div>
+              <div class="emergency-title" data-i18n="needHelpBtn">🚨 I NEED HELP</div>
+              <div class="emergency-desc" data-i18n="needHelpSub">Alerts caregiver immediately</div>
+            </div>
+          </div>
+          <button class="help-btn" id="btnEmergencyHelp" data-i18n="needHelpBtn">
+            🚨 I NEED HELP
+          </button>
+        </div>
+
+        <!-- Help Sent Confirmation Message -->
+        <div class="help-sent-banner" id="helpSentBanner" data-i18n="helpSentMsg">
+          Help request sent to caregiver! Please stay calm.
+        </div>
+
+        <!-- ACTIVE MEDICINE REMINDER CARD (Visible when reminder is active) -->
+        <div class="active-reminder-card" id="activeReminderCard" style="display: none;">
+          <div class="reminder-header-tag">
+            <span>⏰</span>
+            <span data-i18n="activeReminderTitle">Medicine Time!</span>
+          </div>
+
+          <div class="reminder-med-info">
+            <div class="reminder-med-title">
+              <span id="reminderMedName">Paracetamol</span>
+              <span class="reminder-dosage-pill" id="reminderDosage">500 mg</span>
+            </div>
+            <div class="reminder-meta-row">
+              <span class="meta-badge food" id="reminderFoodTag">🍽️ After Food</span>
+            </div>
+          </div>
+
+          <!-- Escalation Countdown Bar -->
+          <div class="escalation-countdown-box">
+            <div class="escalation-bar-label">
+              <span data-i18n="timerSecondsRemaining">Auto-escalation to Caregiver in:</span>
+              <span id="escalationTimerSeconds" style="font-weight: 900; color: #dc2626;">30 seconds</span>
+            </div>
+            <div class="escalation-progress-track">
+              <div class="escalation-progress-fill" id="escalationProgressBar"></div>
+            </div>
+          </div>
+
+          <!-- Giant Touch Action Buttons -->
+          <div class="elderly-action-buttons">
+            <button class="big-action-btn btn-took-it" id="btnTookIt">
+              <span style="font-size: 32px;">✓</span>
+              <span class="main-label" data-i18n="iTookIt">I Took It</span>
+              <span class="sub-label" data-i18n="iTookItSub">Confirm medicine taken</span>
+            </button>
+
+            <button class="big-action-btn btn-snooze" id="btnSnooze">
+              <span style="font-size: 30px;">⏰</span>
+              <span class="main-label" data-i18n="remindMeLater">Remind Me Later</span>
+              <span class="sub-label" data-i18n="remindMeLaterSub">Snooze for 10 minutes</span>
+            </button>
+          </div>
+
+          <!-- Secondary Voice Tool Controls -->
+          <div class="voice-tools-row">
+            <button class="secondary-action-btn" id="btnListenAgain" data-i18n="listenAgainBtn">
+              🔊 Speak Reminder Again
+            </button>
+          </div>
+        </div>
+
+        <!-- PEACEFUL EMPTY STATE (Visible when no active reminder) -->
+        <div class="peaceful-state-card" id="peacefulStateCard">
+          <div class="peaceful-icon">🌿</div>
+          <h3 data-i18n="allPillsDone">All caught up!</h3>
+          <p data-i18n="residentSubtitle">All scheduled medicines for now are up to date. Relax and stay hydrated.</p>
+          <div>
+            <button class="secondary-action-btn" id="btnTestVoice" data-i18n="testVoiceBtn">
+              🔊 Test Voice Reminder
+            </button>
+          </div>
+        </div>
+
+        <!-- TODAY'S SCHEDULE OVERVIEW -->
+        <div class="elderly-schedule-card">
+          <div class="section-heading-row">
+            <h3 data-i18n="todaySchedule">Today's Schedule</h3>
+          </div>
+          <div class="elderly-med-list" id="elderlyMedList">
+            <!-- Dynamic Medication List -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================
+         2. CAREGIVER DASHBOARD (Monitoring & Safety Center)
+         ==================================================== -->
+    <section class="view-section" id="caregiverView">
+      <div class="caregiver-container">
+
+        <!-- Caregiver Header Banner -->
+        <div class="caregiver-header-banner">
+          <div>
+            <h2 data-i18n="caregiverTitle">Caregiver Monitoring Center</h2>
+            <p data-i18n="caregiverSubtitle">Real-time safety escalation & adherence tracking</p>
+          </div>
+          <div class="resident-badge-chip">
+            <strong>Resident:</strong> Sunita Sharma (Age: 74) • Flat 302, Shanti Sadan
+          </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card confirmed">
+            <div class="label" data-i18n="statConfirmed">Confirmed Today</div>
+            <div class="number" id="statConfirmed">0</div>
+          </div>
+          <div class="metric-card unconfirmed">
+            <div class="label" data-i18n="statUnconfirmed">Not Confirmed</div>
+            <div class="number" id="statUnconfirmed">0</div>
+          </div>
+          <div class="metric-card alerts">
+            <div class="label" data-i18n="statActiveAlerts">Active Urgent Alerts</div>
+            <div class="number" id="statActiveAlerts">0</div>
+          </div>
+          <div class="metric-card total">
+            <div class="label" data-i18n="statTotalMeds">Prescriptions</div>
+            <div class="number" id="statTotalMeds">0</div>
+          </div>
+        </div>
+
+        <!-- LIVE URGENT ALERTS FEED -->
+        <div class="alerts-card-section">
+          <div class="alerts-header-row">
+            <h3 data-i18n="activeAlertsSection">🚨 Urgent Real-Time Alerts</h3>
+          </div>
+          <div class="alerts-feed" id="alertsFeed">
+            <!-- Dynamic alerts feed -->
+          </div>
+        </div>
+
+        <!-- Split Grid: Schedule Manager & Adherence Timeline -->
+        <div class="caregiver-split-grid">
+
+          <!-- Left: Medication Schedule Manager -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3 data-i18n="scheduleSection">Medication Schedule</h3>
+              <button class="btn-add-med" id="btnOpenAddMed" data-i18n="addNewMedication">
+                + Add New Medicine
+              </button>
+            </div>
+
+            <!-- Add Medicine Inline Form -->
+            <div class="med-form-card" id="medFormCard">
+              <form id="addMedForm">
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label>Medicine Name *</label>
+                    <input type="text" id="inputMedName" placeholder="e.g. Paracetamol" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Dosage</label>
+                    <input type="text" id="inputMedDosage" placeholder="e.g. 500 mg">
+                  </div>
+                  <div class="form-group">
+                    <label>Time (24-Hour) *</label>
+                    <input type="time" id="inputMedTime" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Food Timing</label>
+                    <select id="selectMealInstruction">
+                      <option value="after_food">After Food (Post-meal)</option>
+                      <option value="before_food">Before Food (Empty stomach)</option>
+                      <option value="with_food">With Food</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Special Instructions / Notes</label>
+                    <input type="text" id="inputMedNotes" placeholder="e.g. Take with warm water">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn-resolve" id="btnCancelMed" data-i18n="cancelBtn">Cancel</button>
+                  <button type="submit" class="btn-add-med" data-i18n="saveMedBtn">Save Schedule</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Caregiver Medication List -->
+            <div class="caregiver-med-list" id="caregiverMedList">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Right: Adherence Timeline Log -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3 data-i18n="timelineSection">Medication Adherence Timeline</h3>
+            </div>
+            <div class="timeline-feed" id="adherenceTimelineFeed">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================
+         3. PRESENTATION & DEMO CONTROLS (At Bottom)
+         ==================================================== -->
+    <div class="demo-control-bar">
+      <div class="demo-left-desc">
+        <h4>⚡ College Presentation & Viva Mode</h4>
+        <p>Demonstrate the core <strong>REMEMBER → CONFIRM → ESCALATE</strong> workflow instantly.</p>
+      </div>
+      <div class="demo-actions-row">
+        <button class="btn-demo-trigger" id="btnTriggerDemo" data-i18n="triggerDemoReminderBtn">
+          🔔 Trigger Demo Reminder Now
+        </button>
+        <button class="btn-demo-reset" id="btnToggleDemoSpeed">
+          ⚡ Demo Timer (30 secs)
+        </button>
+        <button class="btn-demo-reset" id="btnResetDemo" data-i18n="resetDemoBtn">
+          🔄 Reset Demo Data
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="translations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
